@@ -1,0 +1,1064 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<meta name="description" content="Explore Dr. K.V. Subba Reddy Institute of Technology, Kurnool through KVSR Campus Navigator.">
+<title>KVSR | Futuristic Campus Navigator</title>
+
+<style>
+:root {
+  --bg: #050b18;
+  --panel: #0c172b;
+  --panel2: #101f38;
+  --cyan: #00e5ff;
+  --blue: #287bff;
+  --gold: #ffc857;
+  --white: #f4f8ff;
+  --muted: #a6b5cb;
+  --border: rgba(0,229,255,.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* NAVIGATION */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(5,11,24,.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  max-width: 1300px;
+  margin: auto;
+  min-height: 75px;
+  padding: 14px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--cyan);
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  padding: 9px 13px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 130px 8% 80px;
+  position: relative;
+  background:
+    linear-gradient(90deg,rgba(2,8,18,.96),rgba(3,12,26,.48)),
+    url("images/campus.jpg") center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.tag {
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(45px,7.5vw,92px);
+  line-height: 1.05;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: var(--cyan);
+  text-shadow: 0 0 30px rgba(0,229,255,.4);
+}
+
+.hero p {
+  max-width: 620px;
+  font-size: 16px;
+  color: #c3d0e2;
+  line-height: 1.9;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 35px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 15px 25px;
+  border: 1px solid var(--cyan);
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: var(--cyan);
+  color: #00111a;
+}
+
+.btn-outline {
+  color: var(--cyan);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px rgba(0,229,255,.3);
+}
+
+/* COMMON SECTIONS */
+
+section {
+  padding: 95px 7%;
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-heading small {
+  color: var(--cyan);
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.section-heading h2 {
+  font-size: clamp(29px,4vw,45px);
+  margin-top: 14px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 15px;
+  line-height: 1.8;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about-img img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+}
+
+.about-text h3 {
+  font-size: clamp(23px,3vw,32px);
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+/* STATS */
+
+.stats {
+  background: #09152a;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.stat {
+  padding: 25px 15px;
+}
+
+.stat h3 {
+  font-size: 42px;
+  color: var(--cyan);
+}
+
+.stat p {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+/* CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 23px;
+}
+
+.card {
+  background: linear-gradient(145deg,var(--panel),var(--panel2));
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 13px;
+  transition: .3s;
+  min-width: 0;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--cyan);
+  box-shadow: 0 10px 35px rgba(0,229,255,.1);
+}
+
+.symbol {
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 13px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* COURSE SEARCH */
+
+.search-area {
+  max-width: 700px;
+  margin: 0 auto 35px;
+}
+
+.search-area input {
+  width: 100%;
+  padding: 17px 20px;
+  background: var(--panel);
+  color: white;
+  border: 1px solid var(--cyan);
+  border-radius: 7px;
+  outline: none;
+}
+
+.search-area input:focus {
+  box-shadow: 0 0 15px rgba(0,229,255,.2);
+}
+
+/* GALLERY */
+
+.gallery {
+  background: #081326;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.025);
+  border-color: var(--cyan);
+}
+
+/* IMAGE VIEWER */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.95);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.close-lightbox {
+  position: absolute;
+  top: 18px;
+  right: 28px;
+  font-size: 42px;
+  color: white;
+  cursor: pointer;
+}
+
+/* LOCATION */
+
+.location-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.location-info {
+  background: var(--panel);
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.location-info h3 {
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.location-info p {
+  color: var(--muted);
+  line-height: 1.9;
+  margin: 20px 0;
+}
+
+.map {
+  min-height: 350px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  border: 0;
+}
+
+/* FOOTER */
+
+footer {
+  background: #020711;
+  border-top: 1px solid var(--border);
+  padding: 45px 7%;
+  text-align: center;
+}
+
+footer h2 {
+  color: var(--cyan);
+  margin-bottom: 14px;
+  letter-spacing: 2px;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.footer-links a {
+  color: var(--cyan);
+  font-size: 13px;
+}
+
+/* TABLETS */
+
+@media (max-width: 1000px) {
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 760px) {
+  .navbar {
+    min-height: 68px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    background: #071326;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 22px 20px;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    font-size: 13px;
+  }
+
+  .about-grid,
+  .location-box {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* PORTRAIT PHONES */
+
+@media (max-width: 600px) and (orientation: portrait) {
+  section {
+    padding: 65px 6%;
+  }
+
+  .hero {
+    min-height: 92svh;
+    padding: 110px 7% 60px;
+    background-position: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(43px,12vw,65px);
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons .btn {
+    text-align: center;
+  }
+
+  .section-heading {
+    margin-bottom: 35px;
+  }
+
+  .section-heading h2 {
+    font-size: 29px;
+  }
+
+  .about-img img {
+    height: 250px;
+  }
+
+  .cards,
+  .gallery-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid img {
+    height: 240px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .location-info {
+    padding: 24px;
+  }
+
+  .map iframe {
+    min-height: 280px;
+  }
+
+  .footer-links {
+    gap: 17px;
+  }
+}
+
+/* LANDSCAPE PHONES */
+
+@media (max-width: 950px) and (orientation: landscape) {
+  .hero {
+    min-height: 100vh;
+    padding: 105px 7% 45px;
+    background-position: center 45%;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px,7vw,65px);
+  }
+
+  .hero p {
+    max-width: 550px;
+    font-size: 14px;
+  }
+
+  .hero-buttons {
+    flex-direction: row;
+  }
+
+  section {
+    padding: 60px 5%;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-img img {
+    height: 270px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .gallery-grid img {
+    height: 170px;
+  }
+
+  .location-box {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+
+/* LARGE DESKTOP */
+
+@media (min-width: 1200px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4,1fr);
+  }
+
+  .gallery-grid img {
+    height: 250px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<nav class="navbar">
+<a href="#home" class="logo">KVSR<span>.</span></a>
+
+<div class="nav-links" id="navLinks">
+<a href="#home">HOME</a>
+<a href="#about">ABOUT</a>
+<a href="#courses">COURSES</a>
+<a href="#facilities">FACILITIES</a>
+<a href="#gallery">GALLERY</a>
+<a href="#location">LOCATION</a>
+</div>
+
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">
+MENU ☰
+</button>
+</nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="tag">WELCOME TO THE FUTURE</div>
+
+<h1>
+DISCOVER<br>
+YOUR <span>FUTURE.</span>
+</h1>
+
+<p>
+Explore Dr. K.V. Subba Reddy Institute of Technology,
+Kurnool. Discover the campus, facilities, learning
+spaces and student environment.
+</p>
+
+<div class="hero-buttons">
+<a href="#about" class="btn btn-primary">EXPLORE CAMPUS ↗</a>
+<a href="#gallery" class="btn btn-outline">VIEW GALLERY</a>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+<div class="section-heading">
+<small>ABOUT THE INSTITUTION</small>
+<h2>Where Education Meets Innovation</h2>
+<p>Get to know the campus and its learning environment.</p>
+</div>
+
+<div class="about-grid">
+
+<div class="about-img">
+<img src="images/campus-2.jpg" alt="KVSR campus">
+</div>
+
+<div class="about-text">
+<h3>Dr. K.V. Subba Reddy Institute of Technology</h3>
+
+<p>
+Located in Kurnool, Andhra Pradesh, the institution
+provides an environment for technical education
+and student development.
+</p>
+
+<p>
+Explore the campus through this digital navigator,
+discover facilities and view campus photographs.
+</p>
+
+<a href="https://drkvsrit.ac.in/" target="_blank" rel="noopener" class="btn btn-outline">
+OFFICIAL WEBSITE ↗
+</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+<div class="container stats-grid">
+
+<div class="stat">
+<h3>01</h3>
+<p>Campus Experience</p>
+</div>
+
+<div class="stat">
+<h3>11+</h3>
+<p>Campus Photographs</p>
+</div>
+
+<div class="stat">
+<h3>∞</h3>
+<p>Learning Opportunities</p>
+</div>
+
+</div>
+</section>
+
+<!-- COURSES -->
+
+<section id="courses">
+<div class="container">
+
+<div class="section-heading">
+<small>ACADEMIC EXPLORER</small>
+<h2>Explore Learning Areas</h2>
+<p>Search these illustrative learning areas. Confirm current programmes with the institution.</p>
+</div>
+
+<div class="search-area">
+<input
+type="text"
+id="courseSearch"
+placeholder="Search learning areas..."
+oninput="searchCourses()"
+>
+</div>
+
+<div class="cards" id="courseCards">
+
+<div class="card course-card">
+<div class="symbol">💻</div>
+<h3>Computer Science</h3>
+<p>Programming, software development, databases and computing.</p>
+</div>
+
+<div class="card course-card">
+<div class="symbol">⚡</div>
+<h3>Electrical Engineering</h3>
+<p>Electrical systems, circuits and power technology.</p>
+</div>
+
+<div class="card course-card">
+<div class="symbol">⚙️</div>
+<h3>Mechanical Engineering</h3>
+<p>Machines, manufacturing and mechanical design.</p>
+</div>
+
+<div class="card course-card">
+<div class="symbol">🏗️</div>
+<h3>Civil Engineering</h3>
+<p>Structures, construction and infrastructure.</p>
+</div>
+
+<div class="card course-card">
+<div class="symbol">📡</div>
+<h3>Electronics</h3>
+<p>Electronic circuits, communication and embedded systems.</p>
+</div>
+
+<div class="card course-card">
+<div class="symbol">🚀</div>
+<h3>Technology Skills</h3>
+<p>Practical knowledge through technology and innovation.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FACILITIES -->
+
+<section id="facilities">
+<div class="container">
+
+<div class="section-heading">
+<small>CAMPUS EXPERIENCE</small>
+<h2>Explore Facilities</h2>
+<p>Discover different spaces that support campus life.</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="symbol">📚</div>
+<h3>Library</h3>
+<p>A learning space for reading and academic resources.</p>
+</div>
+
+<div class="card">
+<div class="symbol">🧪</div>
+<h3>Laboratories</h3>
+<p>Practical learning spaces for technical experiments.</p>
+</div>
+
+<div class="card">
+<div class="symbol">🏫</div>
+<h3>Classrooms</h3>
+<p>Spaces for classroom learning and academic activities.</p>
+</div>
+
+<div class="card">
+<div class="symbol">🏏</div>
+<h3>Sports</h3>
+<p>Explore opportunities for sports and physical activities.</p>
+</div>
+
+<div class="card">
+<div class="symbol">🚌</div>
+<h3>Transportation</h3>
+<p>Check transportation details directly with the institution.</p>
+</div>
+
+<div class="card">
+<div class="symbol">🌳</div>
+<h3>Campus Environment</h3>
+<p>Explore the campus surroundings and common spaces.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+<div class="container">
+
+<div class="section-heading">
+<small>CAMPUS PHOTOGRAPHY</small>
+<h2>Explore Our Gallery</h2>
+<p>Click any photograph to view it in full screen.</p>
+</div>
+
+<div class="gallery-grid">
+
+<img src="images/campus.jpg" alt="Campus photograph" onclick="openImage(this.src)">
+<img src="images/campus-2.jpg" alt="Campus photograph" onclick="openImage(this.src)">
+<img src="images/campus-3.jpg" alt="Campus photograph" onclick="openImage(this.src)">
+<img src="images/campus-4.jpg" alt="Campus photograph" onclick="openImage(this.src)">
+<img src="images/library.jpg" alt="Library photograph" onclick="openImage(this.src)">
+<img src="images/campus-6.webp" alt="Campus photograph" onclick="openImage(this.src)">
+<img src="images/campus-7.jpg" alt="Campus photograph" onclick="openImage(this.src)">
+<img src="images/campus-8.jpg" alt="Campus photograph" onclick="openImage(this.src)">
+<img src="images/campus-9.webp" alt="Campus photograph" onclick="openImage(this.src)">
+<img src="images/campus-10.jpg" alt="Campus photograph" onclick="openImage(this.src)">
+<img src="images/campus-11.jpg" alt="Campus photograph" onclick="openImage(this.src)">
+
+</div>
+</div>
+</section>
+
+<!-- FULL SCREEN IMAGE VIEWER -->
+
+<div class="lightbox" id="lightbox" onclick="closeImage()">
+<span class="close-lightbox">&times;</span>
+<img id="lightboxImage" src="" alt="Expanded campus photograph">
+</div>
+
+<!-- LOCATION -->
+
+<section id="location">
+<div class="container">
+
+<div class="section-heading">
+<small>FIND THE CAMPUS</small>
+<h2>Campus Location</h2>
+<p>Find the institution in Kurnool, Andhra Pradesh.</p>
+</div>
+
+<div class="location-box">
+
+<div class="location-info">
+<h3>Dr. K.V. Subba Reddy Institute of Technology</h3>
+
+<p>
+Doopadu, Kurnool District,<br>
+Andhra Pradesh, India.
+</p>
+
+<a
+href="https://www.google.com/maps/search/?api=1&query=Dr+K+V+Subba+Reddy+Institute+of+Technology+Kurnool"
+target="_blank"
+rel="noopener"
+class="btn btn-primary">
+GET DIRECTIONS ↗
+</a>
+
+<br><br>
+
+<a
+href="https://drkvsrit.ac.in/"
+target="_blank"
+rel="noopener"
+class="btn btn-outline">
+VISIT OFFICIAL WEBSITE
+</a>
+</div>
+
+<div class="map">
+<iframe
+src="https://maps.google.com/maps?q=Dr%20K%20V%20Subba%20Reddy%20Institute%20of%20Technology%20Kurnool&t=&z=14&ie=UTF8&iwloc=&output=embed"
+loading="lazy"
+title="KVSR campus map">
+</iframe>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<h2>KVSR CAMPUS NAVIGATOR</h2>
+<p>Explore. Discover. Learn. Build Your Future.</p>
+
+<div class="footer-links">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#courses">Courses</a>
+<a href="#facilities">Facilities</a>
+<a href="#gallery">Gallery</a>
+<a href="#location">Location</a>
+<a href="https://drkvsrit.ac.in/" target="_blank" rel="noopener">Official Website</a>
+</div>
+
+<p>Independent student project. Not an official institutional website.</p>
+<p>© 2026 KVSR Campus Navigator. All rights reserved.</p>
+</footer>
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("show");
+  });
+});
+
+/* COURSE SEARCH */
+
+function searchCourses() {
+  const query = document.getElementById("courseSearch").value.toLowerCase();
+  const cards = document.querySelectorAll(".course-card");
+
+  cards.forEach(card => {
+    card.style.display = card.innerText.toLowerCase().includes(query)
+      ? ""
+      : "none";
+  });
+}
+
+/* GALLERY VIEWER */
+
+function openImage(src) {
+  document.getElementById("lightboxImage").src = src;
+  document.getElementById("lightbox").style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function closeImage() {
+  document.getElementById("lightbox").style.display = "none";
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeImage();
+  }
+});
+
+</script>
+
+</body>
+</html>
