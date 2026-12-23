@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,677 +5,1017 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050b18">
 <meta name="description" content="Explore Dr. K.V. Subba Reddy Institute of Technology, Kurnool through KVSR Campus Navigator.">
+
 <title>KVSR | Futuristic Campus Navigator</title>
 
 <style>
 :root {
-  --bg: #050b18;
-  --panel: #0c172b;
-  --panel2: #101f38;
-  --cyan: #00e5ff;
-  --blue: #287bff;
-  --gold: #ffc857;
-  --white: #f4f8ff;
-  --muted: #a6b5cb;
-  --border: rgba(0,229,255,.2);
+  --bg:#050b18;
+  --panel:#0c172b;
+  --panel2:#101f38;
+  --cyan:#00e5ff;
+  --blue:#287bff;
+  --gold:#ffc857;
+  --white:#f4f8ff;
+  --muted:#a6b5cb;
+  --border:rgba(0,229,255,.2);
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-behavior:smooth;
+  scroll-padding-top:80px;
 }
 
 body {
-  width: 100%;
-  overflow-x: hidden;
-  background: var(--bg);
-  color: var(--white);
-  font-family: Arial, Helvetica, sans-serif;
+  width:100%;
+  overflow-x:hidden;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
 }
 
 a {
-  text-decoration: none;
-  color: inherit;
+  text-decoration:none;
+  color:inherit;
 }
 
-button, input {
-  font: inherit;
+button,input,select {
+  font:inherit;
 }
 
 img {
-  display: block;
-  max-width: 100%;
+  display:block;
+  max-width:100%;
 }
 
 /* NAVIGATION */
 
 header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-  background: rgba(5,11,24,.94);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+  background:rgba(5,11,24,.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
 }
 
 .navbar {
-  max-width: 1300px;
-  margin: auto;
-  min-height: 75px;
-  padding: 14px 25px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  max-width:1300px;
+  margin:auto;
+  min-height:75px;
+  padding:14px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: 900;
-  color: var(--cyan);
-  letter-spacing: 2px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:25px;
+  font-weight:900;
+  color:var(--cyan);
+  letter-spacing:2px;
+}
+
+
+.logo-img {
+  width:42px;
+  height:42px;
+  object-fit:cover;
+  display:block;
+  flex:0 0 42px;
+
+  /* Circular logo */
+  border-radius:50%;
+  border:2px solid transparent;
+
+  /* RGB border */
+  background:
+    linear-gradient(#061326, #061326) padding-box,
+    conic-gradient(
+      from 0deg,
+      #ff1744,
+      #ff9100,
+      #ffee00,
+      #00e676,
+      #00e5ff,
+      #2979ff,
+      #d500f9,
+      #ff1744
+    ) border-box;
+
+  /* RGB glow */
+  box-shadow:
+    0 0 5px #00e5ff,
+    0 0 11px rgba(0,229,255,.75),
+    0 0 19px rgba(213,0,249,.42);
+
+  animation: kvsrLogoRGBGlow 4s linear infinite;
+}
+
+/* Animated RGB lighting */
+@keyframes kvsrLogoRGBGlow {
+  0% {
+    filter:hue-rotate(0deg);
+    box-shadow:0 0 5px #ff1744, 0 0 12px rgba(255,23,68,.65);
+  }
+
+  33% {
+    filter:hue-rotate(120deg);
+    box-shadow:0 0 5px #00e676, 0 0 12px rgba(0,230,118,.65);
+  }
+
+  66% {
+    filter:hue-rotate(240deg);
+    box-shadow:0 0 5px #2979ff, 0 0 12px rgba(41,121,255,.65);
+  }
+
+  100% {
+    filter:hue-rotate(360deg);
+    box-shadow:0 0 5px #ff1744, 0 0 12px rgba(255,23,68,.65);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .logo-img {
+    animation:none;
+  }
+}
+
+
+.logo-text {
+  color:var(--cyan);
+  line-height:1;
 }
 
 .logo span {
-  color: var(--gold);
+  color:var(--gold);
 }
 
 .nav-links {
-  display: flex;
-  align-items: center;
-  gap: 27px;
+  display:flex;
+  align-items:center;
+  gap:20px;
 }
 
 .nav-links a {
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: var(--muted);
-  transition: .3s;
+  font-size:11px;
+  letter-spacing:1px;
+  color:var(--muted);
+  transition:.3s;
 }
 
 .nav-links a:hover {
-  color: var(--cyan);
+  color:var(--cyan);
 }
 
 .menu-btn {
-  display: none;
-  background: transparent;
-  border: 1px solid var(--cyan);
-  color: var(--cyan);
-  padding: 9px 13px;
-  border-radius: 5px;
-  cursor: pointer;
+  display:none;
+  background:transparent;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  padding:9px 13px;
+  border-radius:5px;
+  cursor:pointer;
 }
 
 /* HERO */
 
 .hero {
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  padding: 130px 8% 80px;
-  position: relative;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  padding:130px 8% 80px;
+  position:relative;
   background:
     linear-gradient(90deg,rgba(2,8,18,.96),rgba(3,12,26,.48)),
     url("images/campus.jpg") center/cover no-repeat;
 }
 
 .hero-content {
-  max-width: 850px;
+  max-width:850px;
 }
 
 .tag {
-  color: var(--cyan);
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 5px;
-  margin-bottom: 25px;
+  color:var(--cyan);
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:5px;
+  margin-bottom:25px;
 }
 
 .hero h1 {
-  font-size: clamp(45px,7.5vw,92px);
-  line-height: 1.05;
-  margin-bottom: 25px;
+  font-size:clamp(45px,7.5vw,92px);
+  line-height:1.05;
+  margin-bottom:25px;
 }
 
 .hero h1 span {
-  color: var(--cyan);
-  text-shadow: 0 0 30px rgba(0,229,255,.4);
+  color:var(--cyan);
+  text-shadow:0 0 30px rgba(0,229,255,.4);
 }
 
 .hero p {
-  max-width: 620px;
-  font-size: 16px;
-  color: #c3d0e2;
-  line-height: 1.9;
+  max-width:620px;
+  font-size:16px;
+  color:#c3d0e2;
+  line-height:1.9;
 }
 
 .hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 35px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:35px;
 }
 
 .btn {
-  display: inline-block;
-  padding: 15px 25px;
-  border: 1px solid var(--cyan);
-  border-radius: 5px;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  transition: .3s;
+  display:inline-block;
+  padding:15px 25px;
+  border:1px solid var(--cyan);
+  border-radius:5px;
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:1px;
+  transition:.3s;
 }
 
 .btn-primary {
-  background: var(--cyan);
-  color: #00111a;
+  background:var(--cyan);
+  color:#00111a;
 }
 
 .btn-outline {
-  color: var(--cyan);
+  color:var(--cyan);
+  background:transparent;
 }
 
 .btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0 25px rgba(0,229,255,.3);
+  transform:translateY(-4px);
+  box-shadow:0 0 25px rgba(0,229,255,.3);
 }
 
 /* COMMON SECTIONS */
 
 section {
-  padding: 95px 7%;
+  padding:95px 7%;
 }
 
 .container {
-  max-width: 1250px;
-  margin: auto;
+  max-width:1250px;
+  margin:auto;
 }
 
 .section-heading {
-  text-align: center;
-  margin-bottom: 50px;
+  text-align:center;
+  margin-bottom:50px;
 }
 
 .section-heading small {
-  color: var(--cyan);
-  letter-spacing: 4px;
-  font-size: 12px;
-  font-weight: bold;
+  color:var(--cyan);
+  letter-spacing:4px;
+  font-size:12px;
+  font-weight:bold;
 }
 
 .section-heading h2 {
-  font-size: clamp(29px,4vw,45px);
-  margin-top: 14px;
+  font-size:clamp(29px,4vw,45px);
+  margin-top:14px;
 }
 
 .section-heading p {
-  color: var(--muted);
-  margin-top: 15px;
-  line-height: 1.8;
+  color:var(--muted);
+  margin-top:15px;
+  line-height:1.8;
 }
 
 /* ABOUT */
 
 .about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
-  align-items: center;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
 }
 
 .about-img img {
-  width: 100%;
-  height: 390px;
-  object-fit: cover;
-  border-radius: 15px;
-  border: 1px solid var(--border);
+  width:100%;
+  height:390px;
+  object-fit:cover;
+  border-radius:15px;
+  border:1px solid var(--border);
 }
 
 .about-text h3 {
-  font-size: clamp(23px,3vw,32px);
-  line-height: 1.4;
-  margin-bottom: 20px;
+  font-size:clamp(23px,3vw,32px);
+  line-height:1.4;
+  margin-bottom:20px;
 }
 
 .about-text p {
-  color: var(--muted);
-  line-height: 1.9;
-  margin-bottom: 18px;
+  color:var(--muted);
+  line-height:1.9;
+  margin-bottom:18px;
 }
 
 /* STATS */
 
 .stats {
-  background: #09152a;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  background:#09152a;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
 }
 
 .stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
-  text-align: center;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  text-align:center;
 }
 
 .stat {
-  padding: 25px 15px;
+  padding:25px 15px;
 }
 
 .stat h3 {
-  font-size: 42px;
-  color: var(--cyan);
+  font-size:42px;
+  color:var(--cyan);
 }
 
 .stat p {
-  color: var(--muted);
-  margin-top: 12px;
+  color:var(--muted);
+  margin-top:12px;
 }
 
 /* CARDS */
 
 .cards {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 23px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:23px;
 }
 
 .card {
-  background: linear-gradient(145deg,var(--panel),var(--panel2));
-  border: 1px solid var(--border);
-  padding: 30px;
-  border-radius: 13px;
-  transition: .3s;
-  min-width: 0;
+  background:linear-gradient(145deg,var(--panel),var(--panel2));
+  border:1px solid var(--border);
+  padding:30px;
+  border-radius:13px;
+  transition:.3s;
+  min-width:0;
 }
 
 .card:hover {
-  transform: translateY(-7px);
-  border-color: var(--cyan);
-  box-shadow: 0 10px 35px rgba(0,229,255,.1);
+  transform:translateY(-7px);
+  border-color:var(--cyan);
+  box-shadow:0 10px 35px rgba(0,229,255,.1);
 }
 
 .symbol {
-  font-size: 38px;
-  margin-bottom: 20px;
+  font-size:38px;
+  margin-bottom:20px;
 }
 
 .card h3 {
-  font-size: 20px;
-  margin-bottom: 13px;
+  font-size:20px;
+  margin-bottom:13px;
 }
 
 .card p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
 }
 
 /* COURSE SEARCH */
 
 .search-area {
-  max-width: 700px;
-  margin: 0 auto 35px;
+  max-width:700px;
+  margin:0 auto 35px;
 }
 
 .search-area input {
-  width: 100%;
-  padding: 17px 20px;
-  background: var(--panel);
-  color: white;
-  border: 1px solid var(--cyan);
-  border-radius: 7px;
-  outline: none;
+  width:100%;
+  padding:17px 20px;
+  background:var(--panel);
+  color:white;
+  border:1px solid var(--cyan);
+  border-radius:7px;
+  outline:none;
 }
 
 .search-area input:focus {
-  box-shadow: 0 0 15px rgba(0,229,255,.2);
+  box-shadow:0 0 15px rgba(0,229,255,.2);
+}
+
+/* CAMPUS NAVIGATION */
+
+.campus-navigation {
+  background:#071326;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-panel {
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:20px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:15px;
+}
+
+.route-controls {
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.route-controls label {
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.route-controls select {
+  width:100%;
+  padding:14px;
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--cyan);
+  border-radius:6px;
+  outline:none;
+  cursor:pointer;
+}
+
+.route-controls select:focus {
+  box-shadow:0 0 12px rgba(0,229,255,.2);
+}
+
+.route-controls button {
+  width:100%;
+  cursor:pointer;
+}
+
+#routeMessage {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+
+.route-note {
+  color:#8295ad;
+  font-size:11px;
+  line-height:1.7;
+}
+
+/* REAL INTERACTIVE CAMPUS MAP */
+#campusMap {
+  width:100%;
+  height:500px;
+  min-height:420px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--cyan);
+  border-radius:12px;
+  background:#dce7e2;
+  z-index:1;
+}
+#campusMap .leaflet-popup-content-wrapper,
+#campusMap .leaflet-popup-tip { background:#0c172b; color:#fff; }
+#campusMap .leaflet-control-attribution { font-size:9px; }
+#routeInstructions {
+  margin-top:12px;
+  padding:12px 14px;
+  border:1px solid rgba(0,229,255,.2);
+  border-radius:8px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  max-height:190px;
+  overflow:auto;
+}
+#routeInstructions ol { margin:7px 0 0 20px; padding:0; }
+#routeInstructions li { margin:4px 0; }
+
+.map-legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+  margin-top:18px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.legend-item {
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.legend-dot {
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--cyan);
+}
+
+.legend-dot.start {
+  background:#38ed9a;
+}
+
+.legend-dot.end {
+  background:var(--gold);
 }
 
 /* GALLERY */
 
 .gallery {
-  background: #081326;
+  background:#081326;
 }
 
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 18px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
 }
 
 .gallery-grid img {
-  width: 100%;
-  height: 245px;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  cursor: pointer;
-  transition: .3s;
+  width:100%;
+  height:245px;
+  object-fit:cover;
+  border-radius:10px;
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:.3s;
 }
 
 .gallery-grid img:hover {
-  transform: scale(1.025);
-  border-color: var(--cyan);
+  transform:scale(1.025);
+  border-color:var(--cyan);
 }
 
 /* IMAGE VIEWER */
 
 .lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.95);
-  z-index: 2000;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.95);
+  z-index:2000;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
 }
 
 .lightbox img {
-  max-width: 95%;
-  max-height: 85vh;
-  object-fit: contain;
-  border-radius: 10px;
+  max-width:95%;
+  max-height:85vh;
+  object-fit:contain;
+  border-radius:10px;
 }
 
 .close-lightbox {
-  position: absolute;
-  top: 18px;
-  right: 28px;
-  font-size: 42px;
-  color: white;
-  cursor: pointer;
+  position:absolute;
+  top:18px;
+  right:28px;
+  font-size:42px;
+  color:white;
+  cursor:pointer;
 }
 
 /* LOCATION */
 
 .location-box {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
 }
 
 .location-info {
-  background: var(--panel);
-  padding: 32px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  background:var(--panel);
+  padding:32px;
+  border:1px solid var(--border);
+  border-radius:12px;
 }
 
 .location-info h3 {
-  font-size: 24px;
-  line-height: 1.5;
+  font-size:24px;
+  line-height:1.5;
 }
 
 .location-info p {
-  color: var(--muted);
-  line-height: 1.9;
-  margin: 20px 0;
+  color:var(--muted);
+  line-height:1.9;
+  margin:20px 0;
 }
 
 .map {
-  min-height: 350px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
+  min-height:350px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
 }
 
 .map iframe {
-  width: 100%;
-  height: 100%;
-  min-height: 350px;
-  border: 0;
+  width:100%;
+  height:100%;
+  min-height:350px;
+  border:0;
 }
 
 /* FOOTER */
 
 footer {
-  background: #020711;
-  border-top: 1px solid var(--border);
-  padding: 45px 7%;
-  text-align: center;
+  background:#020711;
+  border-top:1px solid var(--border);
+  padding:45px 7%;
+  text-align:center;
 }
 
 footer h2 {
-  color: var(--cyan);
-  margin-bottom: 14px;
-  letter-spacing: 2px;
+  color:var(--cyan);
+  margin-bottom:14px;
+  letter-spacing:2px;
 }
 
 footer p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
 }
 
 .footer-links {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  flex-wrap: wrap;
-  margin: 25px 0;
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+  margin:25px 0;
 }
 
 .footer-links a {
-  color: var(--cyan);
-  font-size: 13px;
+  color:var(--cyan);
+  font-size:13px;
 }
 
 /* TABLETS */
 
-@media (max-width: 1000px) {
+@media(max-width:1000px) {
   .nav-links {
-    gap: 15px;
+    gap:12px;
   }
 
   .nav-links a {
-    font-size: 11px;
+    font-size:10px;
   }
 
   .cards {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns:repeat(2,1fr);
   }
 
   .gallery-grid {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns:repeat(2,1fr);
   }
 }
 
 /* MOBILE NAVIGATION */
 
-@media (max-width: 760px) {
+@media(max-width:760px) {
   .navbar {
-    min-height: 68px;
+    min-height:68px;
   }
 
   .menu-btn {
-    display: block;
+    display:block;
   }
 
   .nav-links {
-    display: none;
-    position: absolute;
-    top: 68px;
-    left: 0;
-    width: 100%;
-    background: #071326;
-    border-bottom: 1px solid var(--border);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 10px 22px 20px;
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    width:100%;
+    background:#071326;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:10px 22px 20px;
   }
 
   .nav-links.show {
-    display: flex;
+    display:flex;
   }
 
   .nav-links a {
-    padding: 14px 0;
-    border-bottom: 1px solid rgba(255,255,255,.06);
-    font-size: 13px;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,.06);
+    font-size:13px;
   }
 
   .about-grid,
   .location-box {
-    grid-template-columns: 1fr;
+    grid-template-columns:1fr;
   }
+
+  .nav-panel {
+    grid-template-columns:1fr;
+    padding:12px;
+  }
+
+  #campusMap { height:420px; }
 }
 
 /* PORTRAIT PHONES */
 
-@media (max-width: 600px) and (orientation: portrait) {
+@media(max-width:600px) and (orientation:portrait) {
   section {
-    padding: 65px 6%;
+    padding:65px 6%;
   }
 
   .hero {
-    min-height: 92svh;
-    padding: 110px 7% 60px;
-    background-position: center;
+    min-height:92svh;
+    padding:110px 7% 60px;
+    background-position:center;
   }
 
   .hero h1 {
-    font-size: clamp(43px,12vw,65px);
+    font-size:clamp(43px,12vw,65px);
   }
 
   .hero p {
-    font-size: 14px;
+    font-size:14px;
   }
 
   .hero-buttons {
-    flex-direction: column;
+    flex-direction:column;
   }
 
   .hero-buttons .btn {
-    text-align: center;
+    text-align:center;
   }
 
   .section-heading {
-    margin-bottom: 35px;
+    margin-bottom:35px;
   }
 
   .section-heading h2 {
-    font-size: 29px;
+    font-size:29px;
   }
 
   .about-img img {
-    height: 250px;
+    height:250px;
   }
 
   .cards,
   .gallery-grid,
   .stats-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:1fr;
   }
 
   .gallery-grid img {
-    height: 240px;
+    height:240px;
   }
 
   .card {
-    padding: 24px;
+    padding:24px;
   }
 
   .location-info {
-    padding: 24px;
+    padding:24px;
   }
 
   .map iframe {
-    min-height: 280px;
+    min-height:280px;
   }
 
   .footer-links {
-    gap: 17px;
+    gap:17px;
+  }
+
+  .map-legend {
+    gap:12px;
   }
 }
 
 /* LANDSCAPE PHONES */
 
-@media (max-width: 950px) and (orientation: landscape) {
+@media(max-width:950px) and (orientation:landscape) {
   .hero {
-    min-height: 100vh;
-    padding: 105px 7% 45px;
-    background-position: center 45%;
+    min-height:100vh;
+    padding:105px 7% 45px;
+    background-position:center 45%;
   }
 
   .hero h1 {
-    font-size: clamp(38px,7vw,65px);
+    font-size:clamp(38px,7vw,65px);
   }
 
   .hero p {
-    max-width: 550px;
-    font-size: 14px;
-  }
-
-  .hero-buttons {
-    flex-direction: row;
+    max-width:550px;
+    font-size:14px;
   }
 
   section {
-    padding: 60px 5%;
+    padding:60px 5%;
   }
 
   .about-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns:1fr 1fr;
   }
 
   .about-img img {
-    height: 270px;
+    height:270px;
   }
 
   .cards {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns:repeat(2,1fr);
   }
 
   .gallery-grid {
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns:repeat(3,1fr);
   }
 
   .gallery-grid img {
-    height: 170px;
+    height:170px;
   }
 
   .location-box {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns:1fr 1fr;
   }
 
   .stats-grid {
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns:repeat(3,1fr);
   }
 }
 
 /* LARGE DESKTOP */
 
-@media (min-width: 1200px) {
+@media(min-width:1200px) {
   .gallery-grid {
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns:repeat(4,1fr);
   }
 
   .gallery-grid img {
-    height: 250px;
+    height:250px;
   }
 }
 
 /* ACCESSIBILITY */
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    transition: none !important;
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
   }
 }
+
+/* Compact futuristic Street / Satellite selector */
+#campusMap .leaflet-control-layers {
+  width: auto;
+  min-width: 0;
+  padding: 5px 8px;
+  margin: 10px;
+  box-sizing: border-box;
+  background: rgba(5, 16, 34, .94);
+  color: #e9fbff;
+  border: 1px solid rgba(0, 225, 255, .75);
+  border-radius: 9px;
+  box-shadow: 0 0 12px rgba(0, 220, 255, .20);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font: 500 11px/1.35 Arial, sans-serif;
+}
+#campusMap .leaflet-control-layers-list {
+  margin: 0;
+}
+#campusMap .leaflet-control-layers-base label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 5px 2px 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#campusMap .leaflet-control-layers-separator {
+  display: none;
+}
+#campusMap .leaflet-control-layers input {
+  accent-color: #00e5ff;
+  margin: 0;
+}
+#campusMap .leaflet-control-layers label span {
+  color: #e9fbff;
+}
+#campusMap .leaflet-control-layers-toggle {
+  width: 32px;
+  height: 32px;
+  background-color: rgba(5, 16, 34, .96);
+  border: 1px solid #00dfff;
+  border-radius: 8px;
+}
+.kvsr-selected-marker {
+  background: transparent;
+  border: 0;
+}
+.kvsr-red-pin {
+  display: block;
+  position: relative;
+  width: 22px;
+  height: 22px;
+  margin: 2px auto 0;
+  background: #ff304f;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 13px rgba(255, 48, 79, .75);
+}
+.kvsr-red-pin span {
+  display: block;
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  top: 5px;
+  left: 5px;
+  border-radius: 50%;
+  background: #fff;
+}
+@media (max-width: 600px) {
+  #campusMap .leaflet-control-layers {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+}
+
+
+/* KVSR FUTURISTIC WEBSITE BACKGROUND */
+
+body {
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(0, 130, 255, 0.15),
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      #020817,
+      #06172d,
+      #020817
+    );
+  color: #eafaff;
+}
+
+/* Futuristic campus background */
+.kvsr-masthead,
+.hero {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(2, 8, 23, 0.94),
+      rgba(2, 15, 35, 0.72),
+      rgba(2, 8, 23, 0.90)
+    ),
+    url("images/campus.jpg");
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Neon section borders */
+section {
+  border-color: rgba(0, 220, 255, 0.18);
+}
+
+/* Glowing futuristic accents */
+h1, h2, h3 {
+  text-shadow: 0 0 12px rgba(0, 210, 255, 0.18);
+}
+
+/* Smooth visual transitions */
+a, button {
+  transition: all 0.25s ease;
+}
+
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </head>
 
 <body>
@@ -685,13 +1024,18 @@ footer p {
 
 <header>
 <nav class="navbar">
-<a href="#home" class="logo">KVSR<span>.</span></a>
+
+<a href="#home" class="logo">
+  <img src="images/kvsrlogo.jpg" alt="KVSR College Logo" class="logo-img">
+  <span class="logo-text">KVSRIT</span>
+</a>
 
 <div class="nav-links" id="navLinks">
 <a href="#home">HOME</a>
 <a href="#about">ABOUT</a>
 <a href="#courses">COURSES</a>
 <a href="#facilities">FACILITIES</a>
+<a href="#campus-navigation">NAVIGATE</a>
 <a href="#gallery">GALLERY</a>
 <a href="#location">LOCATION</a>
 </div>
@@ -699,13 +1043,16 @@ footer p {
 <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">
 MENU ☰
 </button>
+
 </nav>
 </header>
 
 <!-- HERO -->
 
 <section class="hero" id="home">
+
 <div class="hero-content">
+
 <div class="tag">WELCOME TO THE FUTURE</div>
 
 <h1>
@@ -723,12 +1070,14 @@ spaces and student environment.
 <a href="#about" class="btn btn-primary">EXPLORE CAMPUS ↗</a>
 <a href="#gallery" class="btn btn-outline">VIEW GALLERY</a>
 </div>
+
 </div>
 </section>
 
 <!-- ABOUT -->
 
 <section id="about">
+
 <div class="container">
 
 <div class="section-heading">
@@ -744,6 +1093,7 @@ spaces and student environment.
 </div>
 
 <div class="about-text">
+
 <h3>Dr. K.V. Subba Reddy Institute of Technology</h3>
 
 <p>
@@ -757,11 +1107,13 @@ Explore the campus through this digital navigator,
 discover facilities and view campus photographs.
 </p>
 
-<a href="https://drkvsrit.ac.in/" target="_blank" rel="noopener" class="btn btn-outline">
+<a href="https://drkvsrit.ac.in/"
+target="_blank" rel="noopener"
+class="btn btn-outline">
 OFFICIAL WEBSITE ↗
 </a>
-</div>
 
+</div>
 </div>
 </div>
 </section>
@@ -769,6 +1121,7 @@ OFFICIAL WEBSITE ↗
 <!-- STATS -->
 
 <section class="stats">
+
 <div class="container stats-grid">
 
 <div class="stat">
@@ -792,6 +1145,7 @@ OFFICIAL WEBSITE ↗
 <!-- COURSES -->
 
 <section id="courses">
+
 <div class="container">
 
 <div class="section-heading">
@@ -854,6 +1208,7 @@ oninput="searchCourses()"
 <!-- FACILITIES -->
 
 <section id="facilities">
+
 <div class="container">
 
 <div class="section-heading">
@@ -904,9 +1259,103 @@ oninput="searchCourses()"
 </div>
 </section>
 
+<!-- INTERACTIVE CAMPUS NAVIGATION -->
+
+<section id="campus-navigation" class="campus-navigation">
+
+<div class="container">
+
+<div class="section-heading">
+<small>SMART CAMPUS EXPLORER</small>
+<h2>Navigate Your Campus</h2>
+<p>Find your destination inside KVSR Institute of Technology.</p>
+</div>
+
+<div class="nav-panel">
+
+<!-- ROUTE CONTROLS -->
+
+<div class="route-controls">
+
+<h3>Find Your Destination</h3>
+
+<label for="routeStart">STARTING LOCATION</label>
+
+<select id="routeStart">
+<option value="myLocation">My Current Location</option>
+<option value="entrance">Main Entrance</option>
+<option value="engineering">Engineering College</option>
+<option value="parking">Parking Area</option>
+<option value="pharmacy">Pharmacy College</option>
+<option value="school">KVSB School</option>
+<option value="ground">Open Ground</option>
+</select>
+
+<label for="routeEnd">DESTINATION</label>
+
+<select id="routeEnd">
+<option value="engineering">Engineering College</option>
+<option value="parking">Parking Area</option>
+<option value="pharmacy">Pharmacy College</option>
+<option value="school">KVSB School</option>
+<option value="ground">Open Ground</option>
+<option value="entrance">Main Entrance</option>
+</select>
+
+<button class="btn btn-primary" onclick="showCampusRoute()">
+FIND ROUTE ↗
+</button>
+
+<button class="btn btn-outline" onclick="resetCampusRoute()">
+RESET ROUTE
+</button>
+
+<button class="btn btn-outline" type="button" onclick="useMyLocation()">📍 USE MY LIVE LOCATION</button>
+
+<p id="routeMessage" aria-live="polite">
+Select your starting point and destination.
+</p>
+
+<p class="route-note">Campus markers use the supplied GPS coordinates. Use the live-location button to show your current position and route from it.</p>
+
+</div>
+
+<!-- CAMPUS MAP -->
+
+<div id="campusMap" role="application" aria-label="Interactive map of KVSR campus locations"></div>
+<p class="route-note">Walking directions are requested from OpenStreetMap-based routing data. If campus footpaths are not mapped, the route may be unavailable or may not reflect private campus paths. Verify the path on the ground.</p>
+<div id="routeInstructions" aria-live="polite">Choose a starting point and destination, then select Find Route.</div>
+</div>
+</div>
+
+<!-- MAP LEGEND -->
+
+<div class="map-legend">
+
+<div class="legend-item">
+<span class="legend-dot start"></span>
+Starting Point
+</div>
+
+<div class="legend-item">
+<span class="legend-dot end"></span>
+Destination
+</div>
+
+<div class="legend-item">
+<span class="legend-dot"></span>
+Walking Route
+</div>
+
+</div>
+
+</div>
+</section>
+
 <!-- GALLERY -->
 
 <section class="gallery" id="gallery">
+
 <div class="container">
 
 <div class="section-heading">
@@ -917,17 +1366,49 @@ oninput="searchCourses()"
 
 <div class="gallery-grid">
 
-<img src="images/campus.jpg" alt="Campus photograph" onclick="openImage(this.src)">
-<img src="images/campus-2.jpg" alt="Campus photograph" onclick="openImage(this.src)">
-<img src="images/campus-3.jpg" alt="Campus photograph" onclick="openImage(this.src)">
-<img src="images/campus-4.jpg" alt="Campus photograph" onclick="openImage(this.src)">
-<img src="images/library.jpg" alt="Library photograph" onclick="openImage(this.src)">
-<img src="images/campus-6.webp" alt="Campus photograph" onclick="openImage(this.src)">
-<img src="images/campus-7.jpg" alt="Campus photograph" onclick="openImage(this.src)">
-<img src="images/campus-8.jpg" alt="Campus photograph" onclick="openImage(this.src)">
-<img src="images/campus-9.webp" alt="Campus photograph" onclick="openImage(this.src)">
-<img src="images/campus-10.jpg" alt="Campus photograph" onclick="openImage(this.src)">
-<img src="images/campus-11.jpg" alt="Campus photograph" onclick="openImage(this.src)">
+<img src="images/campus.jpg"
+alt="Campus photograph"
+onclick="openImage(this.src)">
+
+<img src="images/campus-2.jpg"
+alt="Campus photograph"
+onclick="openImage(this.src)">
+
+<img src="images/campus-3.jpg"
+alt="Campus photograph"
+onclick="openImage(this.src)">
+
+<img src="images/campus-4.jpg"
+alt="Campus photograph"
+onclick="openImage(this.src)">
+
+<img src="images/library.jpg"
+alt="Library photograph"
+onclick="openImage(this.src)">
+
+<img src="images/campus-6.webp"
+alt="Campus photograph"
+onclick="openImage(this.src)">
+
+<img src="images/campus-7.jpg"
+alt="Campus photograph"
+onclick="openImage(this.src)">
+
+<img src="images/campus-8.jpg"
+alt="Campus photograph"
+onclick="openImage(this.src)">
+
+<img src="images/campus-9.webp"
+alt="Campus photograph"
+onclick="openImage(this.src)">
+
+<img src="images/campus-10.jpg"
+alt="Campus photograph"
+onclick="openImage(this.src)">
+
+<img src="images/campus-11.jpg"
+alt="Campus photograph"
+onclick="openImage(this.src)">
 
 </div>
 </div>
@@ -935,14 +1416,22 @@ oninput="searchCourses()"
 
 <!-- FULL SCREEN IMAGE VIEWER -->
 
-<div class="lightbox" id="lightbox" onclick="closeImage()">
+<div class="lightbox"
+id="lightbox"
+onclick="closeImage()">
+
 <span class="close-lightbox">&times;</span>
-<img id="lightboxImage" src="" alt="Expanded campus photograph">
+
+<img id="lightboxImage"
+src=""
+alt="Expanded campus photograph">
+
 </div>
 
 <!-- LOCATION -->
 
 <section id="location">
+
 <div class="container">
 
 <div class="section-heading">
@@ -954,6 +1443,7 @@ oninput="searchCourses()"
 <div class="location-box">
 
 <div class="location-info">
+
 <h3>Dr. K.V. Subba Reddy Institute of Technology</h3>
 
 <p>
@@ -978,16 +1468,18 @@ rel="noopener"
 class="btn btn-outline">
 VISIT OFFICIAL WEBSITE
 </a>
+
 </div>
 
 <div class="map">
+
 <iframe
 src="https://maps.google.com/maps?q=Dr%20K%20V%20Subba%20Reddy%20Institute%20of%20Technology%20Kurnool&t=&z=14&ie=UTF8&iwloc=&output=embed"
 loading="lazy"
 title="KVSR campus map">
 </iframe>
-</div>
 
+</div>
 </div>
 </div>
 </section>
@@ -995,21 +1487,32 @@ title="KVSR campus map">
 <!-- FOOTER -->
 
 <footer>
+
 <h2>KVSR CAMPUS NAVIGATOR</h2>
+
 <p>Explore. Discover. Learn. Build Your Future.</p>
 
 <div class="footer-links">
+
 <a href="#home">Home</a>
 <a href="#about">About</a>
 <a href="#courses">Courses</a>
 <a href="#facilities">Facilities</a>
+<a href="#campus-navigation">Navigation</a>
 <a href="#gallery">Gallery</a>
 <a href="#location">Location</a>
-<a href="https://drkvsrit.ac.in/" target="_blank" rel="noopener">Official Website</a>
+
+<a href="https://drkvsrit.ac.in/"
+target="_blank" rel="noopener">
+Official Website
+</a>
+
 </div>
 
 <p>Independent student project. Not an official institutional website.</p>
+
 <p>© 2026 KVSR Campus Navigator. All rights reserved.</p>
+
 </footer>
 
 <script>
@@ -1017,45 +1520,344 @@ title="KVSR campus map">
 /* MOBILE MENU */
 
 function toggleMenu() {
-  document.getElementById("navLinks").classList.toggle("show");
+  document.getElementById("navLinks")
+    .classList.toggle("show");
 }
 
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
-    document.getElementById("navLinks").classList.remove("show");
+    document.getElementById("navLinks")
+      .classList.remove("show");
   });
 });
 
 /* COURSE SEARCH */
 
 function searchCourses() {
-  const query = document.getElementById("courseSearch").value.toLowerCase();
+
+  const query = document
+    .getElementById("courseSearch")
+    .value.toLowerCase();
+
   const cards = document.querySelectorAll(".course-card");
 
   cards.forEach(card => {
-    card.style.display = card.innerText.toLowerCase().includes(query)
+
+    card.style.display =
+      card.innerText.toLowerCase().includes(query)
       ? ""
       : "none";
+
   });
 }
 
 /* GALLERY VIEWER */
 
 function openImage(src) {
+
   document.getElementById("lightboxImage").src = src;
+
   document.getElementById("lightbox").style.display = "flex";
+
   document.body.style.overflow = "hidden";
 }
 
 function closeImage() {
+
   document.getElementById("lightbox").style.display = "none";
+
   document.body.style.overflow = "";
 }
 
 document.addEventListener("keydown", event => {
+
   if (event.key === "Escape") {
     closeImage();
   }
+
+});
+
+/* CAMPUS NAVIGATION — GPS markers + pedestrian routing */
+const campusGeo = {
+  entrance: { name:"Main Entrance", lat:15.741136173255146, lng:78.00971634801752 },
+  engineering: { name:"Engineering College", lat:15.74108264143515, lng:78.00712470669158 },
+  parking: { name:"Parking Area", lat:15.742135939415178, lng:78.00726954597404 },
+  pharmacy: { name:"Pharmacy College", lat:15.739569161431103, lng:78.00671964888463 },
+  school: { name:"KVSB School", lat:15.740947713554368, lng:78.0075867251869 },
+  ground: { name:"Open Ground", lat:15.74194484809482, lng:78.0069311573069 }
+};
+
+let campusMap, campusMarkers = {}, campusRouteLayer = null;
+let userLocation = null;
+let userLocationMarker = null;
+let userAccuracyCircle = null;
+let gpsWatchId = null;
+const routeMessage = () => document.getElementById("routeMessage");
+const routeInstructions = () => document.getElementById("routeInstructions");
+
+// Restore every campus marker to Leaflet's normal blue marker.
+function resetCampusMarkerStyles() {
+  Object.values(campusMarkers).forEach(marker => {
+    marker.setIcon(new L.Icon.Default());
+  });
+}
+
+// Highlight only the chosen destination in red.
+function highlightDestination(placeId) {
+  resetCampusMarkerStyles();
+  if (!campusMarkers[placeId]) return;
+
+  const selectedRedIcon = L.divIcon({
+    className: "kvsr-selected-marker",
+    html: '<span class="kvsr-red-pin"><span></span></span>',
+    iconSize: [28, 36],
+    iconAnchor: [14, 34],
+    popupAnchor: [0, -32]
+  });
+
+  campusMarkers[placeId].setIcon(selectedRedIcon);
+  campusMarkers[placeId].openPopup();
+}
+
+function initCampusMap() {
+  if (!window.L) {
+    routeMessage().textContent = "The map library could not load. Check your internet connection and reload.";
+    return;
+  }
+  campusMap = L.map("campusMap", { scrollWheelZoom:false });
+  // Switchable street and satellite basemaps.
+  const streetLayer = L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      subdomains:["a","b","c"],
+      maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+    }
+  );
+
+  const satelliteLayer = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {
+      maxZoom:19,
+      attribution:'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Sources: Esri, Maxar, Earthstar Geographics'
+    }
+  );
+
+  streetLayer.addTo(campusMap);
+
+  // Compact futuristic text-only basemap selector.
+  L.control.layers(
+    {
+      "Street": streetLayer,
+      "Satellite": satelliteLayer
+    },
+    null,
+    { position:"topright", collapsed:false }
+  ).addTo(campusMap);
+
+  Object.entries(campusGeo).forEach(([id, place]) => {
+    campusMarkers[id] = L.marker([place.lat, place.lng]).addTo(campusMap)
+      .bindPopup(`<strong>${place.name}</strong><br><button type="button" onclick="selectCampusPoint('${id}')">Use as destination</button>`);
+    campusMarkers[id].on("click", () => {
+      document.getElementById("routeEnd").value = id;
+    });
+  });
+  const bounds = L.latLngBounds(Object.values(campusGeo).map(p => [p.lat,p.lng]));
+  campusMap.fitBounds(bounds, { padding:[28,28] });
+  setTimeout(() => campusMap.invalidateSize(), 150);
+}
+
+function decodePolyline6(encoded) {
+  let index=0, lat=0, lng=0, points=[];
+  while(index < encoded.length) {
+    let result=0, shift=0, byte;
+    do { byte=encoded.charCodeAt(index++)-63; result |= (byte & 0x1f) << shift; shift += 5; } while(byte >= 0x20);
+    lat += (result & 1) ? ~(result >> 1) : (result >> 1);
+    result=0; shift=0;
+    do { byte=encoded.charCodeAt(index++)-63; result |= (byte & 0x1f) << shift; shift += 5; } while(byte >= 0x20);
+    lng += (result & 1) ? ~(result >> 1) : (result >> 1);
+    points.push([lat/1e6,lng/1e6]);
+  }
+  return points;
+}
+
+function clearCampusRoute() {
+  if (campusRouteLayer && campusMap) campusMap.removeLayer(campusRouteLayer);
+  campusRouteLayer = null;
+}
+
+async function showCampusRoute() {
+  const start=document.getElementById("routeStart").value;
+  const end=document.getElementById("routeEnd").value;
+  if (!campusMap) { routeMessage().textContent="Map is not ready. Reload the page and try again."; return; }
+  clearCampusRoute();
+
+  // Jump the map into view whenever Find Route is pressed.
+  const mapElement = document.getElementById("campusMap");
+  mapElement.scrollIntoView({ behavior:"smooth", block:"center" });
+  setTimeout(() => campusMap.invalidateSize(), 450);
+
+  // Only the destination marker becomes red; all others stay normal blue.
+  if (campusGeo[end]) {
+    highlightDestination(end);
+  } else {
+    resetCampusMarkerStyles();
+  }
+
+  if (start===end) {
+    routeMessage().textContent="You are already at your destination.";
+    routeInstructions().textContent="No walking required.";
+    if (start === "myLocation" && userLocation) {
+      campusMap.setView([userLocation.lat,userLocation.lng],18);
+    } else if (campusGeo[start]) {
+      campusMap.setView([campusGeo[start].lat,campusGeo[start].lng],18);
+      campusMarkers[start].openPopup();
+    }
+    return;
+  }
+  const a = start === "myLocation" ? userLocation : campusGeo[start];
+  const b = campusGeo[end];
+  if (!a) {
+    routeMessage().textContent = "Your current GPS location is not available. Select Use My Live Location first.";
+    return;
+  }
+  routeMessage().textContent="Finding a pedestrian route…";
+  routeInstructions().textContent="Contacting the walking-route service. This requires an internet connection.";
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  try {
+    const response=await fetch("https://valhalla1.openstreetmap.de/route", {
+      method:"POST", headers:{"Content-Type":"application/json"}, signal:controller.signal,
+      body:JSON.stringify({
+        locations:[{lat:a.lat,lon:a.lng},{lat:b.lat,lon:b.lng}],
+        costing:"pedestrian", units:"kilometers",
+        directions_options:{units:"kilometers", language:"en"}
+      })
+    });
+    if (!response.ok) throw new Error("Routing service returned HTTP "+response.status);
+    const data=await response.json();
+    if (data.error || !data.trip || !data.trip.legs || !data.trip.legs.length) throw new Error(data.error || "No mapped pedestrian route was found.");
+    const leg=data.trip.legs[0];
+    const shape=decodePolyline6(leg.shape);
+    if (!shape.length) throw new Error("The routing service returned an empty route.");
+    campusRouteLayer=L.polyline(shape,{color:"#00bcd4",weight:6,opacity:.9}).addTo(campusMap);
+    campusMap.fitBounds(campusRouteLayer.getBounds(),{padding:[35,35]});
+    const summary=data.trip.summary || {};
+    const km=Number(summary.length || 0);
+    const mins=Math.round(Number(summary.time || 0)/60);
+    routeMessage().textContent=`Walking route found: ${km.toFixed(2)} km · about ${mins} min.`;
+    const maneuvers=leg.maneuvers || [];
+    if (maneuvers.length) {
+      const items=maneuvers.map(m=>`<li>${m.instruction || "Continue along the mapped path."}</li>`).join("");
+      routeInstructions().innerHTML=`<strong>Walking directions</strong><ol>${items}</ol><small>Estimated from mapped pedestrian paths; check signage and access on campus.</small>`;
+    } else {
+      routeInstructions().textContent="Route drawn on the map. Turn-by-turn instructions were not supplied.";
+    }
+  } catch(err) {
+    routeMessage().textContent="Could not calculate a walking route.";
+    routeInstructions().textContent=(err.name==="AbortError" ? "The routing request timed out. " : (err.message+" ")) + "Campus footpaths may not be mapped in OpenStreetMap. The location markers are still shown; no guessed route has been drawn.";
+  } finally { clearTimeout(timeout); }
+}
+
+function updateUserLocation(position) {
+  userLocation = {
+    lat: position.coords.latitude,
+    lng: position.coords.longitude
+  };
+
+  const point = [userLocation.lat, userLocation.lng];
+  const accuracy = Math.max(5, position.coords.accuracy || 25);
+
+  if (!userLocationMarker) {
+    userLocationMarker = L.circleMarker(point, {
+      radius:8, color:"#ffffff", weight:3,
+      fillColor:"#2563eb", fillOpacity:1
+    }).addTo(campusMap).bindPopup("<strong>Your live location</strong>");
+    userAccuracyCircle = L.circle(point, {
+      radius:accuracy, color:"#2563eb", weight:1,
+      fillColor:"#3b82f6", fillOpacity:0.10
+    }).addTo(campusMap);
+  } else {
+    userLocationMarker.setLatLng(point);
+    userAccuracyCircle.setLatLng(point);
+    userAccuracyCircle.setRadius(accuracy);
+  }
+
+  routeMessage().textContent =
+    "GPS location updated (accuracy about " + Math.round(accuracy) +
+    " m). Choose a destination and press Find Route.";
+}
+
+function useMyLocation() {
+  if (!navigator.geolocation) {
+    routeMessage().textContent = "This browser does not support GPS location.";
+    return;
+  }
+  if (!window.isSecureContext && location.hostname !== "localhost") {
+    routeMessage().textContent =
+      "GPS requires a secure page. Open the deployed HTTPS website or use localhost; direct file access may block location.";
+    return;
+  }
+
+  routeMessage().textContent = "Getting your GPS location… Allow location access when your browser asks.";
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      updateUserLocation(position);
+      document.getElementById("routeStart").value = "myLocation";
+      campusMap.setView([userLocation.lat, userLocation.lng], 18);
+      userLocationMarker.openPopup();
+
+      // Keep the blue location dot updated while this page remains open.
+      if (gpsWatchId === null && navigator.geolocation.watchPosition) {
+        gpsWatchId = navigator.geolocation.watchPosition(
+          updateUserLocation,
+          error => {
+            routeMessage().textContent =
+              "Live GPS updates stopped: " + (error.message || "location unavailable") +
+              ". The last known location is still available.";
+          },
+          { enableHighAccuracy:true, maximumAge:5000, timeout:20000 }
+        );
+      }
+      routeInstructions().textContent =
+        "Your live GPS position is shown on the map. Select a campus destination, then press Find Route. GPS works best outdoors and requires location permission.";
+    },
+    error => {
+      const messages = {
+        1:"Location permission was denied. Allow location access in your browser settings.",
+        2:"Your location could not be determined. Check device location services and try outdoors.",
+        3:"GPS request timed out. Try again."
+      };
+      routeMessage().textContent = messages[error.code] || "Unable to get your GPS location.";
+    },
+    { enableHighAccuracy:true, maximumAge:5000, timeout:20000 }
+  );
+}
+
+function selectCampusPoint(id) {
+  document.getElementById("routeEnd").value=id;
+  if (campusMap && campusGeo[id]) {
+    campusMap.setView([campusGeo[id].lat,campusGeo[id].lng],18);
+    campusMarkers[id].openPopup();
+  }
+  const start=document.getElementById("routeStart").value;
+  if (start!==id) showCampusRoute();
+}
+
+function resetCampusRoute() {
+  document.getElementById("routeStart").value="entrance";
+  document.getElementById("routeEnd").value="engineering";
+  clearCampusRoute();
+  resetCampusMarkerStyles();
+  routeMessage().textContent="Select your starting point and destination.";
+  routeInstructions().textContent="Choose a starting point and destination, then select Find Route.";
+  if (campusMap) campusMap.fitBounds(L.latLngBounds(Object.values(campusGeo).map(p=>[p.lat,p.lng])),{padding:[28,28]});
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initCampusMap();
+  document.getElementById("routeStart").value="entrance";
+  document.getElementById("routeEnd").value="engineering";
 });
 
 </script>
